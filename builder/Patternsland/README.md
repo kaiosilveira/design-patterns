@@ -1,6 +1,6 @@
 # Patternsland
 
-`Patternsland` is a hypothetical vacation planner system which allows clients to configure vacation days based on their interests. The system is roughly based on reservations attached to specific vacation days. A reservation basically stores a date and binds it to a specific business place, be it a park, hotel or restaurant. Reservations also keep track of the identification document of its owner. A `VacationDay`, then, is defined as a class containing many reservations for a specific date, and a `VacationPlanner` is therefore defined as the aggregate of many `VacationDay`s.
+`Patternsland` is a hypothetical vacation planner system which allows clients to configure vacation days based on their interests. The system is roughly based on reservations attached to specific vacation days. A reservation basically stores a date and binds it to a specific business place, be it a park, hotel or restaurant. Reservations also keep track of the identification document of their owner. A `VacationDay`, then, is defined as a class containing many reservations for a specific date, and a `VacationPlanner` is therefore defined as the aggregate of many `VacationDay`s.
 
 ## Reservations
 
@@ -121,7 +121,7 @@ A more complete example can be seen implemented in the [Patternsland.Console/Pro
 
 ## Testing
 
-Unit tests were put in place, specially to cover the behavior of the existing builders. A sample test looks like:
+Unit tests were put in place, especially to cover the behavior of the existing builders. A sample test looks like:
 
 ```csharp
 public class VacationDayBuilderTest
