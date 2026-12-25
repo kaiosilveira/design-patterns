@@ -1,5 +1,6 @@
 using HouseOfTheFuture.Domain.Events;
 using HouseOfTheFuture.Domain.Utils;
+using TimeProvider = HouseOfTheFuture.Domain.Utils.TimeProvider;
 
 namespace HouseOfTheFuture.Domain.Widgets;
 
