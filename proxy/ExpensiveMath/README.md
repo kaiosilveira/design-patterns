@@ -1,6 +1,6 @@
 # ExpensiveMath
 
-This application was implemented to demonstrate a use case for the virtual proxy. This application implements the [Sieve of Eratosthenes](https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes) algorithm. This algorithm counts the number of prime numbers from 2 up to a given `n`. As it's imaginable, this computation might take a long time to complete, depending on the size of `n`. So, to make things smooth for the users, a virtual proxy was used to stand in for a `SieveOfEratosthenesCalculator` subject and return a provisional response while the computation is done at the background. As soon as a response arrives, the `SieveOfEratosthenesCalculator` will replace this provisional response with the actual list of prime numbers found.
+This application was implemented to demonstrate a use case for the virtual proxy. This application implements the [Sieve of Eratosthenes](https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes) algorithm. This algorithm counts the number of prime numbers from 2 up to a given `n`. As it's imaginable, this computation might take a long time to complete, depending on the size of `n`. So, to make things smooth for the users, a virtual proxy was used to stand in for a `SieveOfEratosthenesCalculator` subject and return a provisional response while the computation is done in the background. As soon as a response arrives, the `SieveOfEratosthenesCalculator` will replace this provisional response with the actual list of prime numbers found.
 To accomplish this, a `SieveOfEratosthenes` interface was introduced, with a method to `PrintPrimeCountUpTo(int n)`. This interface looks like this:
 
 ```csharp
@@ -103,7 +103,7 @@ public class MathUI
 }
 ```
 
-And finally, when instantiating `MathUI`, we give it an instance of the proxy instead one for the real subject:
+And finally, when instantiating `MathUI`, we give it an instance of the proxy instead of one for the real subject:
 
 ```csharp
 public class Program
