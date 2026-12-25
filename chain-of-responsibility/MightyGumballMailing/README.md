@@ -1,18 +1,18 @@
 # MightyGumballMailing
 
-MightyGumballMailing is a hypothetical system responsible for handling incoming emails towards the MightyGubmall organization, its main purpose is to check the email type and perform appropriate actions according to each type. For simplicity and completeness, let's imagine that there's an existing AI system categorizing the emails by type before feeding them into `MightyGumballMailing`.
+MightyGumballMailing is a hypothetical system responsible for handling incoming emails towards the MightyGumball organization, its main purpose is to check the email type and perform appropriate actions according to each type. For simplicity and completeness, let's imagine that there's an existing AI system categorizing the emails by type before feeding them into `MightyGumballMailing`.
 
 The system is ready to handle three types of email:
 
-- Complaint: any complaints regarding the platform or their products. Email of this type should be forwarded to the Legal department;
+- Complaint: any complaints regarding the platform or their products. Emails of this type should be forwarded to the Legal department;
 - Fan: any email recognizing how amazing MightyGumball is and how their product changed their lives. Emails of this type should be forwarded to the CEO;
-- Spam: any email tagged as spam by the IA. Emails of this type should be moved to the Junk folder.
+- Spam: any email tagged as spam by the AI. Emails of this type should be moved to the Junk folder.
 
-Additionally, if the email its type defined as `UNKNOWN` by the AI, then it's going to be moved to the Inbox folder for human analysis later.
+Additionally, if the email has its type defined as `UNKNOWN` by the AI, then it's going to be moved to the Inbox folder for human analysis later.
 
 ## The Chain of Responsibility Pattern applied
 
-With the above description in mind, a `MailHandler` interface was created. It's definition is straightforward:
+With the above description in mind, a `MailHandler` interface was created. Its definition is straightforward:
 
 ```csharp
 public interface MailHandler
@@ -21,7 +21,7 @@ public interface MailHandler
 }
 ```
 
-It contains a `HandleIncomingEmail` method, which is self explanatory. Specific mail handlers implement this interface and add logic to deal with their specific email types. If it happens for the email not to be that handler's responsibility, it delegates the responsibility to its successor. `MailHandler` classes are structured as follows:
+It contains a `HandleIncomingEmail` method, which is self-explanatory. Specific mail handlers implement this interface and add logic to deal with their specific email types. If it happens for the email not to be that handler's responsibility, it delegates the responsibility to its successor. `MailHandler` classes are structured as follows:
 
 ```mermaid
 classDiagram
@@ -95,7 +95,7 @@ var spamMailHandler = new SpamMailHandler(mailService, successor: fanMailHandler
 emails.ForEach(email => spamMailHandler.HandleIncomingEmail(email));
 ```
 
-This decoupling of the handler of a given request from it's initiator helps avoiding large and complex switch statements, although it adds considerable complexity and a potential for the creation of a large number of implementation classes.
+This decoupling of the handler of a given request from its initiator helps avoid large and complex switch statements, although it adds considerable complexity and a potential for the creation of a large number of implementation classes.
 
 ## Testing
 
@@ -154,4 +154,4 @@ Simple unit tests were added to cover the behavior of each handler and the way t
   }
 ```
 
-The code above implements tests to cover the happy path for when the email has the handler's expected type (`Complaint` in this case) and makes sure that it calls the correct method on `MailService` to `ForwardToLegalDepartment`. Another test was added to cover the case when for some reason a successor isn't specified for `ComplaintHandler`, and a third test was added to make sure that the successor is being invoked correctly when the email type is different than the one the that handler is able to handle.
+The code above implements tests to cover the happy path for when the email has the handler's expected type (`Complaint` in this case) and makes sure that it calls the correct method on `MailService` to `ForwardToLegalDepartment`. Another test was added to cover the case when for some reason a successor isn't specified for `ComplaintHandler`, and a third test was added to make sure that the successor is being invoked correctly when the email type is different than the one that handler is able to handle.
