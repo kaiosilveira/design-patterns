@@ -1,6 +1,6 @@
 # House of the future
 
-HouseOfTheFuture is a project responsible for managing many connected smart widgets and to deal with their interactions.
+HouseOfTheFuture is a project responsible for managing many connected smart widgets and dealing with their interactions.
 
 ## Widgets
 
@@ -71,7 +71,7 @@ Widget <|-- Display : implements
 Calendar --> CalendarEvent : has-many
 ```
 
-A sub-interface of `Widget`, the `ClockDependentWidget` interface defines widgets that needs to be clock-bound, i.e., to listen to the `CLOCK_TICK` event. It's defined as follows:
+A sub-interface of `Widget`, the `ClockDependentWidget` interface defines widgets that need to be clock-bound, i.e., to listen to the `CLOCK_TICK` event. It's defined as follows:
 
 ```csharp
 public interface ClockDependentWidget : Widget
@@ -80,7 +80,7 @@ public interface ClockDependentWidget : Widget
 }
 ```
 
-All Clock dependent widgets and it's interactions are detailed below:
+All Clock dependent widgets and their interactions are detailed below:
 
 ```mermaid
 classDiagram
@@ -167,7 +167,7 @@ class ConcreteWidgetHub {
 }
 ```
 
-Although this approach reduces coupling, it centralizes all the cross-widget communication in a single place, which could become hard to maintain, which is not the case for the code implemented for this project when it comes to production code, but could already be seen in the unit tests for the `ConcreteWidgetHub`, which needed to be split in many test classes to keep the test files in a reasonable size.
+Although this approach reduces coupling, it centralizes all the cross-widget communication in a single place, which could become hard to maintain, which is not the case for the code implemented for this project when it comes to production code, but could already be seen in the unit tests for the `ConcreteWidgetHub`, which needed to be split into many test classes to keep the test files at a reasonable size.
 
 ## Application events
 
@@ -187,7 +187,7 @@ class ApplicationEvent
 }
 ```
 
-Where each type are one of the following:
+Where each type is one of the following:
 
 ```csharp
 enum ApplicationEventType

@@ -27,4 +27,4 @@ The `Mediator` acts as a central point of contact between colleagues, therefore 
 
 ## Working example
 
-The working example for this project was extracted by the brief definition for the Mediator pattern in the **Leftover patterns** sections of the Head-First Design Patterns book. It's a system to manage many connected house widgets, each of them with their specific needs and interactions. The mediator pattern is used in this context to handle cross-widget interaction in a seamless way. Check out [HouseOfTheFuture](./HouseOfTheFuture/) for implementation details and further explanations on the domain.
+The working example for this project was extracted from the brief definition for the Mediator pattern in the **Leftover patterns** section of the Head-First Design Patterns book. It's a system to manage many connected house widgets, each of them with their specific needs and interactions. The mediator pattern is used in this context to handle cross-widget interaction in a seamless way. Check out [HouseOfTheFuture](./HouseOfTheFuture/) for implementation details and further explanations on the domain.
