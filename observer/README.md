@@ -1,6 +1,6 @@
 # Observer pattern
 
-Define a one to many dependency between objects so that when one object changes state, all its dependents are notified and updated automatically.
+Define a one-to-many dependency between objects so that when one object changes state, all its dependents are notified and updated automatically.
 
 ## Structure
 
@@ -31,7 +31,7 @@ Subject-->Observer : has-many
 
 ```
 
-Notice that a `Subject` can have many `Observer`'s, each `Observer` has a `ConcreteObserver` implementation, that knows how to `Update()` themselves whenever the `Subject` notifies (`Notify()`) them.
+Notice that a `Subject` can have many `Observer`s, each `Observer` has a `ConcreteObserver` implementation, that knows how to `Update()` themselves whenever the `Subject` notifies (`Notify()`) them.
 
 ## How-To
 
@@ -83,7 +83,7 @@ class ConcreteSubject : Subject
 }
 ```
 
-- Then, the `Observer`'s:
+- Then, the `Observer`s:
 
 ```csharp
 class ConcreteObserver : Observer
@@ -98,8 +98,8 @@ class ConcreteObserver : Observer
 }
 ```
 
-GoF's book also describes a more complex way of handling state changes, should the state be too complicated to be handled by being passed down directory to `Observer`'s, we could add a `ChangeManager` (using the Mediator Pattern) to abstract away the complex parts, therefore making the communication more streamlined.
+GoF's book also describes a more complex way of handling state changes, should the state be too complicated to be handled by being passed down directly to `Observer`s, we could add a `ChangeManager` (using the Mediator Pattern) to abstract away the complex parts, therefore making the communication more streamlined.
 
 ## Working example
 
-This working example is extract from the Head First Design Patterns book and implements a weather application. This application is attached to an imaginary `WeatherStation` that is able to collect measurements and send them over to a `WeatherData` class, using the `SetMeasurements()` method. The `WeatherData` implements the Observer Pattern and it represents a `Subject`, so it's able to broadcast about its new updates to all the observers. For the observers we implemented `Display`'s. Each display has a different logic to render a final text, but they all share the same interface. Each display class also implements the `Observer` interface to be able to receive the updates from `WeatherData`. I had to use generics in the `Observer` interface definition so we can pass a `State` object, to encapsulate the measurements fields. Make sure to check out the [WeatherStation](./WeatherStation/) project for full implementation details.
+This working example is extracted from the Head First Design Patterns book and implements a weather application. This application is attached to an imaginary `WeatherStation` that is able to collect measurements and send them over to a `WeatherData` class, using the `SetMeasurements()` method. The `WeatherData` implements the Observer Pattern and it represents a `Subject`, so it's able to broadcast about its new updates to all the observers. For the observers we implemented `Display`s. Each display has a different logic to render a final text, but they all share the same interface. Each display class also implements the `Observer` interface to be able to receive the updates from `WeatherData`. I had to use generics in the `Observer` interface definition so we can pass a `State` object, to encapsulate the measurements fields. Make sure to check out the [WeatherStation](./WeatherStation/) project for full implementation details.
