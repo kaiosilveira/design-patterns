@@ -42,7 +42,7 @@ A simple grammar was defined for the language:
 
 ## The Interpreter Pattern applied
 
-To implement such a flexible structure, the **Interpreter Pattern** was used. As Interpreter is just a particular form of [Composite](../../composite/), but applied to interpret a language, the same aspects of a composite applies. The top-level `Composite` structure in our case is the base interface `BooleanExp`, which defines the methods each composite-compliant class should implement:
+To implement such a flexible structure, the **Interpreter Pattern** was used. As Interpreter is just a particular form of [Composite](../../composite/), but applied to interpret a language, the same aspects of a composite apply. The top-level `Composite` structure in our case is the base interface `BooleanExp`, which defines the methods each composite-compliant class should implement:
 
 ```csharp
 public interface BooleanExp
@@ -114,4 +114,4 @@ BooleanExp <|-- NotExp : implements
 BooleanExp <|-- Constant : implements
 ```
 
-the classes `VariableExp`, `AndExp`, `OrExp`, `NotExp` are also intermediate composites and therefore delegates most of its behavior to calling the methods on their children, while `Constant` is a leaf, representing a raw boolean value.
+The classes `VariableExp`, `AndExp`, `OrExp`, `NotExp` are also intermediate composites and therefore delegate most of their behavior to calling the methods on their children, while `Constant` is a leaf, representing a raw boolean value.
