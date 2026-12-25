@@ -4,7 +4,7 @@ Landscape design is a hypothetical app that implements a GUI tool for drawing la
 
 ## The Flyweight Pattern applied
 
-Landscapes can get complex and very large some times. Imagine a 1000x1000 forest landscape with a house in the middle, for instance. In this example, if each tree in the landscape were a separate object, than memory consumption would be a real concern. To address this problem in the application, the flyweight pattern was used. Each `SupportedGlyph` in the project has a static entry in the `GlyphRegistry`, which takes care of returning the correct `Glyph` object when requested.
+Landscapes can get complex and very large sometimes. Imagine a 1000x1000 forest landscape with a house in the middle, for instance. In this example, if each tree in the landscape were a separate object, then memory consumption would be a real concern. To address this problem in the application, the flyweight pattern was used. Each `SupportedGlyph` in the project has a static entry in the `GlyphRegistry`, which takes care of returning the correct `Glyph` object when requested.
 
 The `GlyphRegistry` looks like this:
 
@@ -27,11 +27,11 @@ And it can be used this way:
 GlyphRegistry.GLYPHS[SupportedGlyphs.TREE]
 ```
 
-Notice how each `Glyph` entry in the registry is actually an instance of `FlyweightGlyph`. These flyweight glyphs contain their intrinsic state, like which `character` it should draw, what's the `unicodeValue` of that character and what is its `name`, but they don't make any assumptions around which position of the screen they should occupy, for instance, because it's an extrinsic state that would prevent glyphs of being shared.
+Notice how each `Glyph` entry in the registry is actually an instance of `FlyweightGlyph`. These flyweight glyphs contain their intrinsic state, like which `character` it should draw, what's the `unicodeValue` of that character and what is its `name`, but they don't make any assumptions around which position of the screen they should occupy, for instance, because it's an extrinsic state that would prevent glyphs from being shared.
 
-With that in mind, when an user adds a tree to their landscape, the application uses the registry to find a match and selects the existing `FlyweightGlyph` instance for the symbol entered, with this approach, every tree in the landscape occupies the space of only one object in memory, the corresponding flyweight glyph for a tree.
+With that in mind, when a user adds a tree to their landscape, the application uses the registry to find a match and selects the existing `FlyweightGlyph` instance for the symbol entered, with this approach, every tree in the landscape occupies the space of only one object in memory, the corresponding flyweight glyph for a tree.
 
-When it comes the time to render the glyph in the screen, the screen itself asks the glyph to be displayed and passes itself as a parameter, like in the code below:
+When the time comes to render the glyph on the screen, the screen itself asks the glyph to be displayed and passes itself as a parameter, like in the code below:
 
 ```csharp
   public void SetupDisplay(Glyph[][] glyphMap)
@@ -48,11 +48,11 @@ When it comes the time to render the glyph in the screen, the screen itself asks
   }
 ```
 
-The glyph then proceeds adding itself to the screen map.
+The glyph then proceeds to add itself to the screen map.
 
 ### User editions and "special" glyphs
 
-As glyphs are shared, editing requires some attention. When a specific item in the screen is edited, the `LandscapeManager` actually creates an instance of `UnsharedGlyph` and adds it to its `glyphMap`, in fact removing the flyweight for that position. The code for creating a new, `UnsharedGlyph` looks like this:
+As glyphs are shared, editing requires some attention. When a specific item on the screen is edited, the `LandscapeManager` actually creates an instance of `UnsharedGlyph` and adds it to its `glyphMap`, in fact removing the flyweight for that position. The code for creating a new `UnsharedGlyph` looks like this:
 
 ```csharp
 public void SetName(int x, int y, string name)
@@ -72,7 +72,7 @@ The code above validates the coordinates entered, then moves on to finding the `
 
 ### Structure
 
-The class diagram below shows how the `Glyph` classes interact with each other and with the its clients:
+The class diagram below shows how the `Glyph` classes interact with each other and with its clients:
 
 ```mermaid
 classDiagram

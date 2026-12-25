@@ -25,4 +25,4 @@ A `Client` in this structure generally builds (or is given) an `AbstractExpressi
 
 ## Working example
 
-The working example for this pattern was extracted from GoF's Design Patterns book and is a boolean expression interpreter. It allows for clients to declaratively define complex boolean expressions using subclasses of the `BooleanExp` interface. See [BookExParser](./BoolExParser) for implementation details on what's the project is all about and how the pattern was used in this context.
+The working example for this pattern was extracted from GoF's Design Patterns book and is a boolean expression interpreter. It allows for clients to declaratively define complex boolean expressions using subclasses of the `BooleanExp` interface. See [BoolExParser](./BoolExParser) for implementation details on what the project is all about and how the pattern was used in this context.

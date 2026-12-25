@@ -27,7 +27,7 @@ ConcretePrototype2 --|> Prototype: implements
 Client --> Prototype : has-a
 ```
 
-A `Client` calls an `Operation()` to `Clone()` an object. Each `ConcretePrototype` implements logic to clone itself. All `ConcretePrototype`s implements the `Prototype` interface.
+A `Client` calls an `Operation()` to `Clone()` an object. Each `ConcretePrototype` implements logic to clone itself. All `ConcretePrototype`s implement the `Prototype` interface.
 
 ## How-To
 

@@ -31,7 +31,7 @@ Proxy --> RealSubject : has-a
 - Both the `Proxy` and the `RealSubject` implement the `Subject` interface. This allows any client to treat the `Proxy` just like the `RealSubject`
 - The `Proxy` keeps a reference to the `(Real)Subject`, so it can forward requests to the subject when necessary
 - The `Proxy` often instantiates or handles the creation of the `RealSubject`
-- The `RealSubject` is usually the object that does most of the real work; The `Proxy` controls access to it
+- The `RealSubject` is usually the object that does most of the real work; the `Proxy` controls access to it
 
 ## Types of proxy
 
@@ -71,9 +71,9 @@ Client((Client)) -- request --> Proxy((Proxy))
 Proxy -- request --> RealSubject
 ```
 
-#### working example
+#### Working example
 
-As the working example for the **Virtual Proxy**, a math application implementing the [Sieve of Eratosthenes](https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes) algorithm. this application's concern is to keep things smooth to the user in cases where the algorithm might take a while to finish computing. To do so, a virtual proxy was introduced in front of the actual calculator. The virtual proxy provides a provisional response to the users while the heavy work happens in the background and, whenever the calculator returns with a result, it replaces this provisional response and places the actual response in the screen. Please check out [Expensive Math](./ExpensiveMath/) for additional documentation and the complete code.
+As the working example for the **Virtual Proxy**, a math application implementing the [Sieve of Eratosthenes](https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes) algorithm was implemented. This application's concern is to keep things smooth for the user in cases where the algorithm might take a while to finish computing. To do so, a virtual proxy was introduced in front of the actual calculator. The virtual proxy provides a provisional response to the users while the heavy work happens in the background and, whenever the calculator returns with a result, it replaces this provisional response and places the actual response on the screen. Please check out [Expensive Math](./ExpensiveMath/) for additional documentation and the complete code.
 
 ### Protection Proxy
 

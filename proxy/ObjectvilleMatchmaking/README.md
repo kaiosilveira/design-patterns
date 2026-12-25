@@ -1,9 +1,9 @@
 # Objectville Matchmaking
 
-This is a matchmaking application to demonstrate the implementation of the Protection Proxy Pattern. This app has a `Person` interface, which contains some methods to handle the person's data, such as the name and the interests. The protection needs to be implemented for the setters to prevent one of changing somebody else's name, interests and gender, for instance. At the same time, an user is not allowed to change his/her
+This is a matchmaking application to demonstrate the implementation of the Protection Proxy Pattern. This app has a `Person` interface, which contains some methods to handle the person's data, such as the name and the interests. The protection needs to be implemented for the setters to prevent one from changing somebody else's name, interests and gender, for instance. At the same time, a user is not allowed to change his/her
 own rating, which is the result of the moving average of all ratings up to now.
 
-The `PersonImpl` is the class created to implement the `Person` interface and represent a person in the system. It's implementation is simple and straightforward:
+The `PersonImpl` is the class created to implement the `Person` interface and represent a person in the system. Its implementation is simple and straightforward:
 
 ```csharp
 public class PersonImpl : Person

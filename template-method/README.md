@@ -21,7 +21,7 @@ class ConcreteClass {
 ConcreteClass --|> AbstractClass : inherits
 ```
 
-- The `AbstractClass` contains the template method and abstract versions of the operations used in the template method; It also holds the implementation of the `concreteOperation`s;
+- The `AbstractClass` contains the template method and abstract versions of the operations used in the template method; it also holds the implementation of the `concreteOperation`s;
 - The `templateMethod` makes use of the `primitiveOperation`s and `concreteOperation`s to implement an algorithm. It's decoupled from the actual implementation of these operations
 - The `ConcreteClass` implements the abstract operations, which are called when the `templateMethod()` needs them
 - There may be many `ConcreteClass`es, each implementing the full set of operations required by the template method
@@ -53,4 +53,4 @@ As our working example we will be revisiting our Starbuzz Coffee example first i
 
 Notice how steps 1 and 3 are the same, and steps 2 and 4 are similar in terms of proceedings.
 
-Make sure to check out the [StarbuzzCofee](./StarbuzzCoffee/) project for full implementation details.
+Make sure to check out the [StarbuzzCoffee](./StarbuzzCoffee/) project for full implementation details.

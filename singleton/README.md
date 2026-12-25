@@ -4,7 +4,7 @@ The Singleton Pattern ensures a class has only one instance, and provides a glob
 
 ## Considerations
 
-Although the Singleton Pattern is really straightforward to implement, it has many implications on the design of a system. For instance, in multithreaded applications you might have problems synchronizing access to the singleton instance and making sure that there's only one instance of the class. Language constructs like (`synchronized` (Java) and `volatile` (C#)) might help here, with some impact on performance. Testing is also a big concern, as it's not easy to test the behavior of a singleton, specially when you want to put it in a specific state before running the test against it (that's why I made the constructor protected and subclassed it in the working example).
+Although the Singleton Pattern is really straightforward to implement, it has many implications on the design of a system. For instance, in multithreaded applications you might have problems synchronizing access to the singleton instance and making sure that there's only one instance of the class. Language constructs like (`synchronized` (Java) and `volatile` (C#)) might help here, with some impact on performance. Testing is also a big concern, as it's not easy to test the behavior of a singleton, especially when you want to put it in a specific state before running the test against it (that's why I made the constructor protected and subclassed it in the working example).
 
 ## How-To
 

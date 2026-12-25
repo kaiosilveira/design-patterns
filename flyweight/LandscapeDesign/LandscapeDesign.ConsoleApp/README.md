@@ -1,6 +1,6 @@
 # LandscapeDesign.ConsoleApp
 
-This console application serves as the user interface for this project. When launched, it first goes through a configuration step, asking users to input the size of the square they want rendered in the screen. Then, it moves to an interactive mode, where users can select specific positions and add different symbols to it.
+This console application serves as the user interface for this project. When launched, it first goes through a configuration step, asking users to input the size of the square they want rendered on the screen. Then, it moves to an interactive mode, where users can select specific positions and add different symbols to it.
 
 ## Views
 

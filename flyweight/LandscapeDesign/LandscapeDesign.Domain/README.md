@@ -4,7 +4,7 @@ This `Domain` project holds the definitions for the main classes and services in
 
 ## Glyphs
 
-Glyphs are objects with the ability to draw themselves in a screen. Each glyph holds a unicode emoji and knows how to position this emoji in the symbol map of a screen. Concrete `Glyph` implementations are in fact flyweights, controlled by the `GlyphRegistry`. When custom property needs to be applied to a given glyph (after a user edition, for instance), then the `UnsharedGlyph` instance should be used. The `Glyph` class hierarchy is shown below:
+Glyphs are objects with the ability to draw themselves on a screen. Each glyph holds a unicode emoji and knows how to position this emoji in the symbol map of a screen. Concrete `Glyph` implementations are in fact flyweights, controlled by the `GlyphRegistry`. When a custom property needs to be applied to a given glyph (after a user edition, for instance), then the `UnsharedGlyph` instance should be used. The `Glyph` class hierarchy is shown below:
 
 ```mermaid
 classDiagram
@@ -36,7 +36,7 @@ Glyph <|-- UnsharedGlyph : implements
 
 ## LandscapeManager
 
-The `LandscapeManager` class manages all interactions with the glyph map, handling operations like inspecting a given glyph in the screen and even editing it afterwards. In the end, it produces a `glyphMap` structure that serves as a template for the screen to render itself.
+The `LandscapeManager` class manages all interactions with the glyph map, handling operations like inspecting a given glyph on the screen and even editing it afterwards. In the end, it produces a `glyphMap` structure that serves as a template for the screen to render itself.
 
 ## Screen
 
