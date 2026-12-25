@@ -4,6 +4,7 @@ using System;
 using HouseOfTheFuture.Domain.Widgets;
 using HouseOfTheFuture.Domain.Events;
 using HouseOfTheFuture.Domain.Utils;
+using TimeProvider = HouseOfTheFuture.Domain.Utils.TimeProvider;
 
 public class CoffeePotTest
 {
