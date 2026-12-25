@@ -1,6 +1,6 @@
 # Decorator Pattern
 
-The decorator pattern allow us to compose objects while keeping the same top-level interface, thus allowing for enhancing the behavior of the target objects in a flexible and run-timleable way.
+The decorator pattern allows us to compose objects while keeping the same top-level interface, thus allowing for enhancing the behavior of the target objects in a flexible and run-timleable way.
 
 ## Structure
 
@@ -40,7 +40,7 @@ Decorator<|--ConcreteDecoratorA
 Decorator<|--ConcreteDecoratorB
 ```
 
-A client here would the `Component` without knowing wether it's a simple `ConcreteComponent` or a decorated one, because both of them implements the same abstract interface. Additionally, the decorator components (`ConcreteDecoratorA` and `ConcreteDecoratorB`) would implement their logic before or after calling `MethodA()` or `MethodB()` and the client would treat the result the same way.
+A client here would use the `Component` without knowing whether it's a simple `ConcreteComponent` or a decorated one, because both of them implement the same abstract interface. Additionally, the decorator components (`ConcreteDecoratorA` and `ConcreteDecoratorB`) would implement their logic before or after calling `MethodA()` or `MethodB()` and the client would treat the result the same way.
 
 ## Working example
 
