@@ -34,6 +34,25 @@ At the .NET solution you will find:
 
 C# (on top of .NET Core) was the programming language chosen to be used to implement these patterns, as it is a traditional, strongly-typed Object-Oriented language.
 
+## Tooling
+
+All working examples are built, tested and executed with the `dotnet` CLI. The tools used across the repository are:
+
+- [.NET SDK](https://dotnet.microsoft.com/download): builds and runs every solution. The version is defined by the `TargetFramework` of each project and by the `dotnet-version` used in the CI workflow
+- [xUnit](https://xunit.net/): the test framework used by all test projects
+- [Moq](https://github.com/devlooped/moq): used to create mocks in the test projects that need test doubles
+- [coverlet](https://github.com/coverlet-coverage/coverlet): the `coverlet.collector` package is referenced by the test projects to allow collecting code coverage
+- [GitHub Actions](https://github.com/features/actions): the [Continuous Integration workflow](/.github/workflows/dotnet.yml) runs on every push to `main` and on every pull request targeting it. It uses a matrix to restore, build and test each working example independently
+
+To build and test a working example locally, run the same commands the CI runs from the directory of its solution. For example:
+
+```bash
+cd command/HomeAutomationInc
+dotnet restore
+dotnet build --no-restore
+dotnet test --no-build
+```
+
 ## OO Principles
 
 These are the OO principles highlighted by the books:
