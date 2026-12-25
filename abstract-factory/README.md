@@ -1,10 +1,10 @@
 # Abstract Factory Pattern
 
-The abstract factory pattern provides us a way of handling groups of objects that are conceptually dependent of each other in a way that allow for replacement of the whole group. This is accomplished by hiding their concrete classes' implementations and relying on factory classes for each subclass implementation.
+The abstract factory pattern provides us a way of handling groups of objects that are conceptually dependent on each other in a way that allows for replacement of the whole group. This is accomplished by hiding their concrete classes' implementations and relying on factory classes for each subclass implementation.
 
-For instance: Imagine that we are building an application that should work on multiple mobile operational systems. This application would have a set of widgets for each OS, such as `Button`, `TextBox`, `View`, etc. We could simply go and create each of those for each operational system, but how do we make sure that the correct button would be displayed in the correct OS, for example? We could end up with an Android button being displayed in an iOS.
+For instance: Imagine that we are building an application that should work on multiple mobile operating systems. This application would have a set of widgets for each OS, such as `Button`, `TextBox`, `View`, etc. We could simply go and create each of those for each operating system, but how do we make sure that the correct button would be displayed in the correct OS, for example? We could end up with an Android button being displayed in an iOS.
 
-Concrete factories could help here: we could isolate the creation of the elements in each factory, split by operational system (`AndroidWidgetFactory`, `iOSWidgetFactory`, etc), these factories would inherit from a base `WidgetFactory`. Additionally, we could instantiate the correct factory at compile time and make sure only one instance of it can be created (using the Singleton Pattern).
+Concrete factories could help here: we could isolate the creation of the elements in each factory, split by operating system (`AndroidWidgetFactory`, `iOSWidgetFactory`, etc.), these factories would inherit from a base `WidgetFactory`. Additionally, we could instantiate the correct factory at compile time and make sure only one instance of it can be created (using the Singleton Pattern).
 
 ## Structure
 
@@ -147,13 +147,13 @@ public override View MakeView() => new IOSView();
 
 ## Working example
 
-As working examples, we have two implementations: the first is a use case extracted from GoF's book, a Maze Game. The second one is extracted from the example in Head First Design Patterns, an Ingredient Factory implementation for the Pizza Store (expanded from the [Factory Method Pattern](../factory-method/)). Each of them are detailed below.
+As working examples, we have two implementations: the first is a use case extracted from GoF's book, a Maze Game. The second one is extracted from the example in Head First Design Patterns, an Ingredient Factory implementation for the Pizza Store (expanded from the [Factory Method Pattern](../factory-method/)). Each of them is detailed below.
 
 ### Maze Game
 
-In this game we would like to create different kinds of maze (simple, enchanted, bombed) and we want to hide tbe details of which concrete class that's being created, so the calling code could simply say "create this item", and the item would be created accordingly to its concrete factory.
+In this game we would like to create different kinds of maze (simple, enchanted, bombed) and we want to hide the details of which concrete class is being created, so the calling code could simply say "create this item", and the item would be created according to its concrete factory.
 
-To accomplish this, I've created an abstract `MazeFactory` class, which is inherited by `BombedMazeFactory`, `EnchantedMazeFactory` and `SimpleMazeFactory`. As you can guess, `SimpleMazeFactory` returns regular objects, whilst `BombedMazeFactory` and `EnchantedMazeFactory` return stylized items according to its names.
+To accomplish this, I've created an abstract `MazeFactory` class, which is inherited by `BombedMazeFactory`, `EnchantedMazeFactory` and `SimpleMazeFactory`. As you can guess, `SimpleMazeFactory` returns regular objects, whilst `BombedMazeFactory` and `EnchantedMazeFactory` return stylized items according to their names.
 
 The implementation itself is quite extensive and can be viewed at the `maze-game` solution in this directory, but the final result looks like this:
 Code:
