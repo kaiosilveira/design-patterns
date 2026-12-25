@@ -72,7 +72,7 @@ class ConcreteCreator : Creator
 
 ## Working example
 
-For our working example we are going to implement a `PizzaStore`. This pizza store will be responsible for taking orders and it knows all the steps to prepare, bake, cut and box the pizzas. Our `Pizza`'s, though, may have many different styles and types, that's where the Factory Method pattern comes in handy: We can subclass `PizzaStore` to isolate only the bit that varies (the `Pizza` itself, encapsulated in a factory method called `CreatePizza`), while also keeping all the implementation at the abstract, base class. We will need to also make `Pizza` abstract, so we can create subclasses of it to return at each store.
+For our working example we are going to implement a `PizzaStore`. This pizza store will be responsible for taking orders and it knows all the steps to prepare, bake, cut and box the pizzas. Our `Pizza`s, though, may have many different styles and types, that's where the Factory Method pattern comes in handy: We can subclass `PizzaStore` to isolate only the bit that varies (the `Pizza` itself, encapsulated in a factory method called `CreatePizza`), while also keeping all the implementation at the abstract, base class. We will need to also make `Pizza` abstract, so we can create subclasses of it to return at each store.
 
 The final implementation will look like this:
 
